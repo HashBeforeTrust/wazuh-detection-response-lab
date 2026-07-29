@@ -1,0 +1,17 @@
+<!--
+Insert these entries inside the existing <syscheck> section of
+/var/ossec/etc/ossec.conf on the Ubuntu endpoint.
+Do not create a second <syscheck> block.
+-->
+
+<directories check_all="yes" realtime="yes" report_changes="yes">
+  /opt/wazuh-lab
+</directories>
+
+<directories check_all="yes" realtime="yes">
+  /etc/passwd,/etc/group
+</directories>
+
+<directories check_all="yes" realtime="yes" report_changes="yes">
+  /etc/sudoers.d,/etc/cron.d,/usr/local/bin
+</directories>

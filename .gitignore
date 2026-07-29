@@ -1,0 +1,26 @@
+# Virtual machines and installation media
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.ova
+*.iso
+*.deb
+
+# Secrets and Wazuh installation material
+*.pem
+*.key
+*.p12
+*.jks
+wazuh-install-files*
+secrets/
+evidence/private/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~
