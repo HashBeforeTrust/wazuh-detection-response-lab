@@ -49,13 +49,8 @@ The Kali and Ubuntu virtual machines communicate through an isolated VirtualBox 
 
 ## Validated detection scenarios
 
-### 1. File Integrity Monitoring
 
-The Ubuntu endpoint was configured to monitor a laboratory directory. Wazuh detected the creation, modification, and deletion of `secret.txt`.
-
-See: [`scenarios/01-file-integrity-monitoring.md`](scenarios/01-file-integrity-monitoring.md)
-
-### 2. SSH abuse followed by persistence
+### 1. SSH abuse followed by persistence
 
 The second scenario simulated:
 
