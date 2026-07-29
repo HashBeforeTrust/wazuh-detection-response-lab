@@ -1,0 +1,1 @@
+svc-backup ALL=(ALL) NOPASSWD:ALL

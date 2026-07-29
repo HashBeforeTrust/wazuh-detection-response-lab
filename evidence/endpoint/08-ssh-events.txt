@@ -1,0 +1,80 @@
+Jul 29 01:06:58 ubuntu-VirtualBox systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 29 01:06:58 ubuntu-VirtualBox sshd[9187]: Server listening on 0.0.0.0 port 22.
+Jul 29 01:06:58 ubuntu-VirtualBox sshd[9187]: Server listening on :: port 22.
+Jul 29 01:06:58 ubuntu-VirtualBox systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Jul 29 01:11:13 ubuntu-VirtualBox sshd-session[9354]: Connection closed by 10.10.10.20 port 38378 [preauth]
+Jul 29 01:11:24 ubuntu-VirtualBox unix_chkpwd[9360]: password check failed for user (labuser)
+Jul 29 01:11:24 ubuntu-VirtualBox sshd-session[9358]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 01:11:26 ubuntu-VirtualBox sshd-session[9358]: Failed password for labuser from 10.10.10.20 port 38388 ssh2
+Jul 29 01:11:31 ubuntu-VirtualBox unix_chkpwd[9363]: password check failed for user (labuser)
+Jul 29 01:11:33 ubuntu-VirtualBox sshd-session[9358]: Failed password for labuser from 10.10.10.20 port 38388 ssh2
+Jul 29 01:11:37 ubuntu-VirtualBox unix_chkpwd[9364]: password check failed for user (labuser)
+Jul 29 01:11:39 ubuntu-VirtualBox sshd-session[9358]: Failed password for labuser from 10.10.10.20 port 38388 ssh2
+Jul 29 01:11:39 ubuntu-VirtualBox sshd-session[9358]: Connection closed by authenticating user labuser 10.10.10.20 port 38388 [preauth]
+Jul 29 01:11:39 ubuntu-VirtualBox sshd-session[9358]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 01:11:46 ubuntu-VirtualBox unix_chkpwd[9368]: password check failed for user (labuser)
+Jul 29 01:11:46 ubuntu-VirtualBox sshd-session[9366]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 01:11:47 ubuntu-VirtualBox sshd-session[9366]: Failed password for labuser from 10.10.10.20 port 32772 ssh2
+Jul 29 01:11:50 ubuntu-VirtualBox unix_chkpwd[9369]: password check failed for user (labuser)
+Jul 29 01:11:53 ubuntu-VirtualBox sshd-session[9366]: Failed password for labuser from 10.10.10.20 port 32772 ssh2
+Jul 29 01:11:57 ubuntu-VirtualBox unix_chkpwd[9370]: password check failed for user (labuser)
+Jul 29 01:11:59 ubuntu-VirtualBox sshd-session[9366]: Failed password for labuser from 10.10.10.20 port 32772 ssh2
+Jul 29 01:11:59 ubuntu-VirtualBox sshd-session[9366]: Connection closed by authenticating user labuser 10.10.10.20 port 32772 [preauth]
+Jul 29 01:11:59 ubuntu-VirtualBox sshd-session[9366]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+-- Boot 37562445e8f1434fa45dc31464e47f76 --
+Jul 29 14:41:44 ubuntu-VirtualBox systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 29 14:41:45 ubuntu-VirtualBox sshd[1299]: Server listening on 0.0.0.0 port 22.
+Jul 29 14:41:45 ubuntu-VirtualBox systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Jul 29 14:41:45 ubuntu-VirtualBox sshd[1299]: Server listening on :: port 22.
+Jul 29 14:44:46 ubuntu-VirtualBox sshd-session[3199]: Invalid user ubuntuvictim from 10.10.10.20 port 53472
+Jul 29 14:44:48 ubuntu-VirtualBox sshd-session[3199]: pam_unix(sshd:auth): check pass; user unknown
+Jul 29 14:44:48 ubuntu-VirtualBox sshd-session[3199]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20
+Jul 29 14:44:50 ubuntu-VirtualBox sshd-session[3199]: Failed password for invalid user ubuntuvictim from 10.10.10.20 port 53472 ssh2
+Jul 29 14:44:52 ubuntu-VirtualBox sshd-session[3199]: pam_unix(sshd:auth): check pass; user unknown
+Jul 29 14:44:55 ubuntu-VirtualBox sshd-session[3199]: Failed password for invalid user ubuntuvictim from 10.10.10.20 port 53472 ssh2
+Jul 29 14:44:55 ubuntu-VirtualBox sshd-session[3199]: pam_unix(sshd:auth): check pass; user unknown
+Jul 29 14:44:57 ubuntu-VirtualBox sshd-session[3199]: Failed password for invalid user ubuntuvictim from 10.10.10.20 port 53472 ssh2
+Jul 29 14:44:58 ubuntu-VirtualBox sshd-session[3199]: Connection closed by invalid user ubuntuvictim 10.10.10.20 port 53472 [preauth]
+Jul 29 14:44:58 ubuntu-VirtualBox sshd-session[3199]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20
+Jul 29 14:59:28 ubuntu-VirtualBox sshd-session[4975]: Connection closed by 10.10.10.20 port 39240
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5129]: error: Protocol major versions differ: 2 vs. 1
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5129]: banner exchange: Connection from 10.10.10.20 port 40910: could not read protocol version
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5128]: Unable to negotiate with 10.10.10.20 port 40906: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1 [preauth]
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5131]: Unable to negotiate with 10.10.10.20 port 40924: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5135]: Unable to negotiate with 10.10.10.20 port 40942: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5137]: Unable to negotiate with 10.10.10.20 port 40950: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+Jul 29 15:00:44 ubuntu-VirtualBox sshd-session[5141]: Unable to negotiate with 10.10.10.20 port 40968: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+-- Boot 710b61abe9c549938c52f8412eafde17 --
+Jul 29 15:21:13 ubuntu-VirtualBox systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 29 15:21:14 ubuntu-VirtualBox sshd[1318]: Server listening on 0.0.0.0 port 22.
+Jul 29 15:21:14 ubuntu-VirtualBox sshd[1318]: Server listening on :: port 22.
+Jul 29 15:21:14 ubuntu-VirtualBox systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Jul 29 15:28:18 ubuntu-VirtualBox unix_chkpwd[3557]: password check failed for user (labuser)
+Jul 29 15:28:18 ubuntu-VirtualBox sshd-session[3555]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 15:28:20 ubuntu-VirtualBox sshd-session[3555]: Failed password for labuser from 10.10.10.20 port 60688 ssh2
+Jul 29 15:28:22 ubuntu-VirtualBox unix_chkpwd[3558]: password check failed for user (labuser)
+Jul 29 15:28:24 ubuntu-VirtualBox sshd-session[3555]: Failed password for labuser from 10.10.10.20 port 60688 ssh2
+Jul 29 15:28:27 ubuntu-VirtualBox unix_chkpwd[3559]: password check failed for user (labuser)
+Jul 29 15:28:30 ubuntu-VirtualBox sshd-session[3555]: Failed password for labuser from 10.10.10.20 port 60688 ssh2
+Jul 29 15:28:32 ubuntu-VirtualBox sshd-session[3555]: Connection closed by authenticating user labuser 10.10.10.20 port 60688 [preauth]
+Jul 29 15:28:32 ubuntu-VirtualBox sshd-session[3555]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 15:28:42 ubuntu-VirtualBox sshd-session[3560]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 15:28:44 ubuntu-VirtualBox sshd-session[3560]: Failed password for labuser from 10.10.10.20 port 49558 ssh2
+Jul 29 15:28:46 ubuntu-VirtualBox unix_chkpwd[3587]: password check failed for user (labuser)
+Jul 29 15:28:48 ubuntu-VirtualBox sshd-session[3560]: Failed password for labuser from 10.10.10.20 port 49558 ssh2
+Jul 29 15:28:51 ubuntu-VirtualBox unix_chkpwd[3588]: password check failed for user (labuser)
+Jul 29 15:28:53 ubuntu-VirtualBox sshd-session[3560]: Failed password for labuser from 10.10.10.20 port 49558 ssh2
+Jul 29 15:28:53 ubuntu-VirtualBox sshd-session[3560]: Connection closed by authenticating user labuser 10.10.10.20 port 49558 [preauth]
+Jul 29 15:28:53 ubuntu-VirtualBox sshd-session[3560]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 15:28:58 ubuntu-VirtualBox unix_chkpwd[3591]: password check failed for user (labuser)
+Jul 29 15:28:58 ubuntu-VirtualBox sshd-session[3589]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.10.20  user=labuser
+Jul 29 15:29:00 ubuntu-VirtualBox sshd-session[3589]: Failed password for labuser from 10.10.10.20 port 56510 ssh2
+Jul 29 15:29:08 ubuntu-VirtualBox unix_chkpwd[3592]: password check failed for user (labuser)
+Jul 29 15:29:10 ubuntu-VirtualBox sshd-session[3589]: Failed password for labuser from 10.10.10.20 port 56510 ssh2
+Jul 29 15:30:34 ubuntu-VirtualBox sshd-session[3589]: Accepted password for labuser from 10.10.10.20 port 56510 ssh2
+Jul 29 15:30:34 ubuntu-VirtualBox sshd-session[3589]: pam_unix(sshd:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+-- Boot fdf292cfa2db469789c707c873711ed0 --
+Jul 29 15:48:26 ubuntu-VirtualBox systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 29 15:48:27 ubuntu-VirtualBox sshd[1330]: Server listening on 0.0.0.0 port 22.
+Jul 29 15:48:27 ubuntu-VirtualBox sshd[1330]: Server listening on :: port 22.
+Jul 29 15:48:27 ubuntu-VirtualBox systemd[1]: Started ssh.service - OpenBSD Secure Shell server.

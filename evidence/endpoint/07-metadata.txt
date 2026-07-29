@@ -1,0 +1,24 @@
+  File: /etc/sudoers.d/svc-backup
+  size: 34        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 132756      Links: 1
+Access: (0440/-r--r-----)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-07-29 15:33:43.364252774 +0200
+Modify: 2026-07-29 15:33:10.675071641 +0200
+Change: 2026-07-29 15:33:25.951705055 +0200
+ Birth: 2026-07-29 15:33:10.675071641 +0200
+  File: /etc/cron.d/lab-heartbeat
+  size: 44        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 132799      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-07-29 15:38:01.285706720 +0200
+Modify: 2026-07-29 15:37:18.614681009 +0200
+Change: 2026-07-29 15:37:18.614681009 +0200
+ Birth: 2026-07-29 15:36:34.431714061 +0200
+  File: /usr/local/bin/lab-heartbeat
+  size: 78        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 529080      Links: 1
+Access: (0755/-rwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-07-29 15:37:01.128090092 +0200
+Modify: 2026-07-29 15:35:47.629793675 +0200
+Change: 2026-07-29 15:35:52.882672502 +0200
+ Birth: 2026-07-29 15:35:47.628793698 +0200

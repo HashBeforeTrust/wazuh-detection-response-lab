@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "$(date -Is) persistence-test" >> /var/log/lab-heartbeat.log
