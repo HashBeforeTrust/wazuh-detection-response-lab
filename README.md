@@ -8,6 +8,18 @@
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-red)
 ![Status](https://img.shields.io/badge/Status-Active%20Lab-success)
 
+## Detection reports
+
+These three investigations cover one controlled [SSH incident](incident-reports/IR-001-ssh-account-persistence.md) on 29 July 2026. Each report links dashboard evidence to endpoint records and states what remains uncertain.
+
+| Report | Analyst question | Finding |
+|---|---|---|
+| [DET-001 · SSH](detection-reports/DET-001-ssh.md) | Was access obtained after repeated failures? | Eight failures, then an accepted password 84 seconds after the last failure. |
+| [DET-002 · Local account](detection-reports/DET-002-account.md) | What privileges did the new account receive? | A passwordless sudo policy followed account creation by 106 seconds. |
+| [DET-003 · Cron](detection-reports/DET-003-cron.md) | What was scheduled to run as root? | A newly created script was scheduled every minute. |
+
+**Next exercise** · [Validate file integrity alerts on Ubuntu](scenarios/02-fim-validation.md) (planned).
+
 ## Project overview
 
 This project documents a small detection engineering and incident response environment built with a dedicated Wazuh server, a monitored Ubuntu endpoint, and an isolated Kali Linux attack-simulation host.
