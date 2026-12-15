@@ -14,7 +14,7 @@ The activity was generated intentionally inside an isolated laboratory environme
 | Severity | High |
 | Status | Contained and eradicated |
 | Detection platform | Wazuh |
-| Monitored host | `ubuntu-victim` |
+| Monitored host | `ubuntu-VirtualBox` (SSH journal hostname) |
 | Source IP | `10.10.10.20` |
 | Destination IP | `10.10.10.10` |
 | Destination port | `22/TCP` |
@@ -48,20 +48,24 @@ The recorded command was:
 
 ## Timeline
 
-Replace the placeholders below with the exact timestamps from the dashboard and endpoint evidence before publishing.
+**29 July 2026 · UTC+02:00** — The SSH journal omits the year and UTC offset. Both come from the [endpoint clock](../evidence/endpoint/00-time.txt) and [file metadata](../evidence/endpoint/07-metadata.txt). Times are shown to the second.
 
-| Time | Event | Evidence |
+| Local time | Observation | Evidence |
 |---|---|---|
-| `TBD` | First failed SSH authentication | Wazuh / SSH journal |
-| `TBD` | Additional failed authentication attempts | Wazuh / SSH journal |
-| `TBD` | Successful login as `labuser` | Wazuh authentication event |
-| `TBD` | Privileged sudo activity began | Wazuh rule `5402` |
-| `TBD` | Local account `svc-backup` created | FIM and endpoint evidence |
-| `TBD` | Passwordless sudoers entry created | FIM and endpoint evidence |
-| `TBD` | Persistence script created | FIM and endpoint evidence |
-| `TBD` | Cron job created | FIM and endpoint evidence |
-| `TBD` | Heartbeat script executed as root | `/var/log/lab-heartbeat.log` |
-| `TBD` | Persistence artifacts removed | FIM deletion events |
+| 15:28:20–15:29:10 | Eight failed password attempts for `labuser` from `10.10.10.20` across three connections | [SSH journal](../evidence/endpoint/08-ssh-events.txt#L54-L73) |
+| 15:30:34 | SSH accepted the password and opened a session on the third connection | [SSH journal](../evidence/endpoint/08-ssh-events.txt#L71-L75) |
+| 15:33:10 | The sudoers file for `svc-backup` was created | [File birth time](../evidence/endpoint/07-metadata.txt#L1-L8) · [Permissions granted](../evidence/endpoint/04-sudoers.txt) |
+| 15:35:47 | The heartbeat script was created | [File birth time](../evidence/endpoint/07-metadata.txt#L17-L24) · [Script](../evidence/endpoint/06-script.txt) |
+| 15:36:34 | The cron file was created | [File birth time](../evidence/endpoint/07-metadata.txt#L9-L16) |
+| 15:37:18 | The cron file was last modified. The collected entry schedules the script every minute as root. | [Modification time](../evidence/endpoint/07-metadata.txt#L9-L16) · [Cron entry](../evidence/endpoint/05-cron.txt) |
+
+### Analyst assessment
+
+The last failure and the successful login were 84 seconds apart. Both share SSH process ID `3589` and client port `56510`. The count includes only `Failed password` records to avoid counting the corresponding PAM messages twice.
+
+Mistyped passwords could explain the login sequence alone. The passwordless sudo grant and scheduled root task warrant escalation. In this controlled exercise, both changes match the [planned scenario](../scenarios/01-ssh-account-persistence.md). In production, verify the change request and correlate privileged commands with the SSH session before attributing the writes to a user.
+
+**Evidence limits.** The [account record](../evidence/endpoint/02-account.txt) confirms that the account existed when evidence was collected. File timestamps establish when artifacts appeared. They cannot establish the exact time of account creation, first sudo use, first successful script execution or cleanup.
 
 ## Indicators of compromise
 

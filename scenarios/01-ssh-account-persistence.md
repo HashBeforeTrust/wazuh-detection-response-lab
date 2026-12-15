@@ -1,4 +1,4 @@
-# Scenario 02 — SSH account compromise and cron persistence
+# Scenario 01 — SSH account compromise and cron persistence
 
 ## Objective
 
