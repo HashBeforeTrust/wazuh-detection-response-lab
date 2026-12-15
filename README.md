@@ -1,12 +1,10 @@
-# Wazuh Detection Engineering & Incident Response Lab
+# Investigating Linux alerts with Wazuh
 
-> A home SOC laboratory built to generate, detect, investigate, and document Linux security events with Wazuh.
+I used two Ubuntu lab exercises to check what I could establish from Wazuh alerts and where I needed the host logs.
 
-![Wazuh](https://img.shields.io/badge/Wazuh-SIEM%2FXDR-005571)
-![Linux](https://img.shields.io/badge/Linux-Ubuntu-E95420)
-![Kali](https://img.shields.io/badge/Kali-Attack%20Simulation-557C94)
-![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-red)
-![Status](https://img.shields.io/badge/Status-Active%20Lab-success)
+In the [SSH investigation](incident-reports/IR-001-ssh-account-persistence.md), a search returned 23 results. I counted eight failed passwords in the [journal](evidence/endpoint/08-ssh-events.txt#L53-L75). The next question was what changed after the successful login.
+
+In the [file integrity test](detection-reports/DET-004-file-integrity.md), I could edit a file I owned but couldn't delete it. The distinction was in the permissions on the parent directory. I used sudo logs to check who changed ownership and removed the file.
 
 ## Detection reports
 
@@ -20,21 +18,6 @@ DET-001 through DET-003 cover one controlled [SSH incident](incident-reports/IR-
 | [DET-004 · File integrity](detection-reports/DET-004-file-integrity.md) | Why could the owner edit a file but fail to delete it? | FIM captured five changes. Sudo logs identified the account behind the ownership change and deletion. |
 
 The [Ubuntu FIM exercise](scenarios/02-fim-validation.md) ran separately on 15 December 2026.
-
-## Project overview
-
-This project documents a small detection engineering and incident response environment built with a dedicated Wazuh server, a monitored Ubuntu endpoint, and an isolated Kali Linux attack-simulation host.
-
-The lab was designed to demonstrate the complete defensive workflow:
-
-1. Build an isolated test environment.
-2. Generate controlled security activity.
-3. Collect endpoint telemetry with the Wazuh agent.
-4. Detect events in the Wazuh dashboard.
-5. Correlate multiple alerts into a single incident.
-6. Map activity to MITRE ATT&CK.
-7. Contain and remove the simulated persistence mechanisms.
-8. Produce a structured incident report.
 
 ## Architecture
 
@@ -60,30 +43,9 @@ The Kali and Ubuntu virtual machines communicate through an isolated VirtualBox 
 | Kali Linux | `10.10.10.20` | Controlled attack simulation |
 | Internal network | `10.10.10.0/24` | Isolated laboratory segment |
 
-## Validated detection scenarios
+## Reading the alerts
 
-
-### 1. SSH abuse followed by persistence
-
-The lab simulated the following sequence.
-
-- repeated failed SSH authentication attempts,
-- successful access with a valid laboratory account,
-- privileged command execution through `sudo`,
-- creation of a local account named `svc-backup`,
-- creation of a passwordless sudoers entry,
-- creation of a harmless persistence script,
-- cron-based execution of the script as root.
-
-See: [`scenarios/01-ssh-account-persistence.md`](scenarios/01-ssh-account-persistence.md)
-
-## Key findings
-
-- Wazuh successfully collected SSH and sudo events from `journald`.
-- File Integrity Monitoring provided visibility into sensitive file changes.
-- Wazuh rule `5402` identified successful sudo execution to root.
-- The same incident could be reconstructed from authentication events, privileged command logs, and FIM alerts.
-- The endpoint reported its NAT address (`10.0.2.15`) to Wazuh while the attack occurred against its isolated address (`10.10.10.10`).
+In the [SSH scenario](scenarios/01-ssh-account-persistence.md), Wazuh showed the agent's NAT address (`10.0.2.15`), but the SSH connection went to its internal interface (`10.10.10.10`). Both addresses belong to the same VM. I used the SSH journal and sudo events (rule `5402`) to follow the session across those records.
 
 ## MITRE ATT&CK mapping
 
@@ -141,8 +103,3 @@ Eight failed password attempts preceded a successful SSH login. Six minutes afte
 ## Ethics and scope
 
 All activity was performed against systems owned by the project author inside an isolated laboratory environment. The commands and scenarios are intended for defensive education and authorized testing only.
-
-## Author
-
-**HashBeforeTrust**  
-Detection engineering, SOC analysis, and incident response portfolio project.
