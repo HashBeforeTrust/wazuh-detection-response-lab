@@ -52,7 +52,7 @@ The Kali and Ubuntu virtual machines communicate through an isolated VirtualBox 
 
 ### 1. SSH abuse followed by persistence
 
-The second scenario simulated:
+The lab simulated the following sequence.
 
 - repeated failed SSH authentication attempts,
 - successful access with a valid laboratory account,
@@ -62,7 +62,7 @@ The second scenario simulated:
 - creation of a harmless persistence script,
 - cron-based execution of the script as root.
 
-See: [`scenarios/02-ssh-account-persistence.md`](scenarios/02-ssh-account-persistence.md)
+See: [`scenarios/01-ssh-account-persistence.md`](scenarios/01-ssh-account-persistence.md)
 
 ## Key findings
 
@@ -84,35 +84,17 @@ See: [`scenarios/02-ssh-account-persistence.md`](scenarios/02-ssh-account-persis
 | Sudo and Sudo Caching | `T1548.003` | Commands executed as root through sudo |
 | Scheduled Task/Job: Cron | `T1053.003` | `/etc/cron.d/lab-heartbeat` |
 
-## Repository structure
+## Incident report and evidence
 
-```text
-wazuh-detection-response-lab/
-├── README.md
-├── architecture/
-├── configuration/
-├── scenarios/
-├── incident-reports/
-├── evidence/
-│   ├── dashboard/
-│   ├── endpoint/
-│   └── raw-alerts/
-├── scripts/
-├── cleanup/
-└── docs/
-```
+[Read IR-001 — SSH Account Compromise and Cron Persistence](incident-reports/IR-001-ssh-account-persistence.md)
 
-## Evidence
+Eight failed password attempts preceded a successful SSH login. Six minutes after login, a cron file appeared on the endpoint. The report explains how the events were correlated and which timestamps remain unverified.
 
-The repository contains selected screenshots from the Wazuh dashboard and the Ubuntu endpoint. Before publishing additional evidence, remove passwords, agent keys, certificates, tokens, and unrelated personal data.
-
-Evidence index: [`evidence/README.md`](evidence/README.md)
-
-## Incident report
-
-The main incident report is available here:
-
-[`IR-001 — SSH Account Compromise and Cron Persistence`](incident-reports/IR-001-ssh-account-persistence.md)
+- [SSH authentication records](evidence/endpoint/08-ssh-events.txt)
+- [File timestamps and ownership](evidence/endpoint/07-metadata.txt)
+- [Local account](evidence/endpoint/02-account.txt) and [sudo permissions](evidence/endpoint/04-sudoers.txt)
+- [Cron schedule](evidence/endpoint/05-cron.txt) and [heartbeat script](evidence/endpoint/06-script.txt)
+- [Wazuh dashboard screenshots](evidence/dashboard/)
 
 ## Reproducing the lab
 
@@ -123,7 +105,7 @@ The main incident report is available here:
 5. Install the Wazuh agent on Ubuntu.
 6. Add the FIM fragment from [`configuration/fim-fragment.xml`](configuration/fim-fragment.xml) to the existing `<syscheck>` section.
 7. Execute the scenarios only inside the isolated laboratory network.
-8. Collect evidence and replace the timeline placeholders in the incident report.
+8. Record the endpoint time zone and correlate SSH events with file timestamps from your own run.
 
 ## Defensive recommendations
 
