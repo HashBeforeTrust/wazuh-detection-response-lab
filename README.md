@@ -10,15 +10,16 @@
 
 ## Detection reports
 
-These three investigations cover one controlled [SSH incident](incident-reports/IR-001-ssh-account-persistence.md) on 29 July 2026. Each report links dashboard evidence to endpoint records and states what remains uncertain.
+DET-001 through DET-003 cover one controlled [SSH incident](incident-reports/IR-001-ssh-account-persistence.md) on 29 July 2026. Each report links dashboard evidence to endpoint records and states what remains uncertain.
 
 | Report | Analyst question | Finding |
 |---|---|---|
 | [DET-001 · SSH](detection-reports/DET-001-ssh.md) | Was access obtained after repeated failures? | Eight failures, then an accepted password 84 seconds after the last failure. |
 | [DET-002 · Local account](detection-reports/DET-002-account.md) | What privileges did the new account receive? | A passwordless sudo policy followed account creation by 106 seconds. |
 | [DET-003 · Cron](detection-reports/DET-003-cron.md) | What was scheduled to run as root? | A newly created script was scheduled every minute. |
+| [DET-004 · File integrity](detection-reports/DET-004-file-integrity.md) | Why could the owner edit a file but fail to delete it? | FIM captured five changes. Sudo logs identified the account behind the ownership change and deletion. |
 
-**Next exercise** · [Validate file integrity alerts on Ubuntu](scenarios/02-fim-validation.md) (planned).
+The [Ubuntu FIM exercise](scenarios/02-fim-validation.md) ran separately on 15 December 2026.
 
 ## Project overview
 

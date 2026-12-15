@@ -1,6 +1,8 @@
-# File integrity monitoring exercise · Planned
+# File integrity monitoring on Ubuntu
 
-**Question.** Can the Ubuntu agent report creation, modification and deletion of one harmless file? This is a validation plan. Results are pending.
+**Completed on 15 December 2026.** [DET-004](../detection-reports/DET-004-file-integrity.md) documents the run with a disposable application.conf file, including permission and ownership changes. The shorter procedure below uses a unique temporary file for repeat tests.
+
+## Repeat test
 
 1. On the monitored Ubuntu VM, check that the agent is connected and that the [FIM configuration](../configuration/fim-fragment.xml) covers the existing directory `/opt/wazuh-lab`. Confirm that the baseline scan has finished. Use only a disposable lab directory.
 2. In the same terminal, create a unique sample. Keep the printed path for the dashboard filter.
