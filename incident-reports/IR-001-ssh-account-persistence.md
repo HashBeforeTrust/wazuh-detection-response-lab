@@ -14,6 +14,7 @@ The activity was generated intentionally inside an isolated laboratory environme
 | Severity | High |
 | Status | Contained and eradicated |
 | Detection platform | Wazuh |
+| Wazuh agent | [001 · ubuntu-victim](../evidence/dashboard/03b-backdoor-account-created.png) |
 | Monitored host | `ubuntu-VirtualBox` (SSH journal hostname) |
 | Source IP | `10.10.10.20` |
 | Destination IP | `10.10.10.10` |
@@ -64,6 +65,8 @@ The recorded command was:
 The last failure and the successful login were 84 seconds apart. Both share SSH process ID `3589` and client port `56510`. The count includes only `Failed password` records to avoid counting the corresponding PAM messages twice.
 
 Mistyped passwords could explain the login sequence alone. The passwordless sudo grant and scheduled root task warrant escalation. In this controlled exercise, both changes match the [planned scenario](../scenarios/01-ssh-account-persistence.md). In production, verify the change request and correlate privileged commands with the SSH session before attributing the writes to a user.
+
+**Dashboard correlation.** The [account creation record](../evidence/dashboard/03b-backdoor-account-created.png) shows 13:31:24 in the raw log. The [sudoers write](../evidence/dashboard/04-sudoers-file-written.png) follows at 13:33:10. Its matching file birth time is 15:33:10 +0200. The raw timestamps omit the UTC offset. See the [SSH](../detection-reports/DET-001-ssh.md), [account](../detection-reports/DET-002-account.md) and [cron](../detection-reports/DET-003-cron.md) reports for source-specific timelines.
 
 **Evidence limits.** The [account record](../evidence/endpoint/02-account.txt) confirms that the account existed when evidence was collected. File timestamps establish when artifacts appeared. They cannot establish the exact time of account creation, first sudo use, first successful script execution or cleanup.
 
